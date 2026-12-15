@@ -165,6 +165,15 @@
     });
   }
 
+  /** Open the calendar from anywhere in a date field, not only its small icon. */
+  function initDateFields() {
+    document.querySelectorAll('input[type="date"]').forEach((input) => {
+      input.addEventListener('click', () => {
+        try { input.showPicker(); } catch (_) { /* older browsers keep their own behavior */ }
+      });
+    });
+  }
+
   /** Book Now, phone and directions clicks, sitewide, with one listener. */
   function initClickTracking() {
     document.addEventListener('click', (e) => {
@@ -461,6 +470,7 @@
     initSignaturePad();
     initRecaptcha();
     initClickTracking();
+    initDateFields();
     initPromoExpiry();
     initPromoPopup();
     initPromoTracking();
