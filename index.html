@@ -7,6 +7,7 @@
   <title>Axe Throwing in Pinellas Park, FL | Pee-Pa's Hatchet Barn</title>
   <meta name="description" content="Axe throwing in Pinellas Park: beginner-friendly lanes, expert coaches, 20+ craft beers on tap, and WATL sanctioned league play. Book your lane today.">
   <link rel="canonical" href="https://www.peepasgaragehatchetbarn.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Axe Throwing in Pinellas Park, FL | Pee-Pa's Hatchet Barn">
@@ -24,26 +25,28 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <!-- Fonts (Google Fonts — temporary; self-host as polish step) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Hero image preload -->
   <link rel="preload" as="image" href="/images/axe-crew.webp" fetchpriority="high">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="/styles.css?v=20261019b">
+  <link rel="stylesheet" href="/styles.css?v=20261215">
 
   <!-- Google Consent Mode (before GTM) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'analytics_storage': 'granted',
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied'
+    gtag('consent','default',{
+      'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied',
+      'analytics_storage':'denied','wait_for_update':500,
+      'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT',
+                'LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
+    });
+    gtag('consent','default',{
+      'ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted',
+      'analytics_storage':'granted'
     });
   </script>
 
@@ -176,7 +179,7 @@
 }
   </script>
 
-  <script src="/components.js?v=20261019b" defer></script>
+  <script src="/components.js?v=20261215" defer></script>
   <!-- myaieditor inline-edit loader (no-op for real visitors) -->
   <script src="/mae-edit-loader.js" async></script>
   <script type="application/ld+json">
@@ -223,7 +226,7 @@
 </head>
 <body>
   <!-- GTM noscript -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4HF46N"
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4HF46N" title="Google Tag Manager"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -231,7 +234,7 @@
   <!-- NAV -->
   <nav id="navbar">
     <a href="/" class="nav-logo" aria-label="Pee-Pa's Garage Hatchet Barn — Home">
-      <img src="/images/hatchetbarn-logo.png" alt="Pee-Pa's Garage Hatchet Barn" width="230" height="135">
+      <img src="/images/hatchetbarn-logo.webp" alt="Pee-Pa's Garage Hatchet Barn" width="230" height="135">
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="/watl-leagues/">WATL Leagues</a></li>
@@ -290,27 +293,6 @@
     </div>
 
     <!-- INTRO -->
-    <!-- Timed promo: auto-removed after Nov 16 by components.js -->
-    <section class="brawl-teaser" data-promo="barnyard-brawl" aria-labelledby="brawl-teaser-heading">
-      <div class="brawl-teaser-inner">
-        <figure class="brawl-teaser-figure" style="margin:0;">
-          <a href="/barnyard-brawl/">
-            <img src="/images/barnyard-brawl-card.webp" alt="The Barnyard Brawl flyer, November 13 to 15 at Pee-Pa's Garage Hatchet Barn" width="600" height="800" loading="lazy">
-          </a>
-        </figure>
-        <div>
-          <span class="tag">WATL &amp; WKTL Local Tournament</span>
-          <h2 id="brawl-teaser-heading">The Barnyard Brawl</h2>
-          <div class="dates">November 13 &ndash; 15, 2026</div>
-          <p>Three days of sanctioned competition in our lanes. Knives, Hatchet, Duals and Big Axe, with every division capped on slots. Entry runs $40 to $80 depending on the bracket.</p>
-          <div class="brawl-teaser-actions">
-            <a href="https://book.peek.com/s/b0f8c26d-0654-4560-86cd-b89c5f47114c/OvZoR" target="_blank" rel="noopener" class="btn-dark">Register Now</a>
-            <a href="/barnyard-brawl/" class="btn btn-outline">Full Schedule &amp; Fees</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="intro" id="about" aria-labelledby="intro-heading">
       <span class="intro-tag">Welcome to the Hatchet Barn</span>
       <h2 id="intro-heading">Where Precision Meets Fun</h2>
@@ -364,8 +346,8 @@
         <h2 id="leagues-heading">Learn More About League Play</h2>
         <p>Take your skills to the next level. Pee-Pa's Garage Hatchet Barn proudly hosts WATL and WKTL sanctioned leagues — compete, improve, and earn your ranking.</p>
         <div class="league-logos">
-          <img src="/images/watl-logo.png" alt="WATL — World Axe Throwing League" loading="lazy" width="470" height="353">
-          <img src="/images/wktl-logo.png" alt="WKTL — World Knife Throwing League" loading="lazy" width="934" height="241">
+          <img src="/images/watl-logo.webp" alt="WATL — World Axe Throwing League" loading="lazy" width="320" height="241">
+          <img src="/images/wktl-logo.webp" alt="WKTL — World Knife Throwing League" loading="lazy" width="934" height="241">
         </div>
         <a href="/watl-leagues/" class="btn-dark">Learn More About Leagues</a>
       </div>
@@ -462,17 +444,17 @@
       <div class="amenities-grid">
         <a href="https://www.peepasgaragecraftbrewery.com/menu/" target="_blank" rel="noopener" class="amenity-tile" style="text-decoration:none;color:inherit;">
           <div class="icon" aria-hidden="true">🍔</div>
-          <h4>Food & More</h4>
+          <h3>Food & More</h3>
           <p>Full menu from the Wood Shed Grill and rotating food trucks — burgers, sandwiches, sides, and snacks.</p>
         </a>
         <a href="/Beer-list/" class="amenity-tile" style="text-decoration:none;color:inherit;">
           <div class="icon" aria-hidden="true">🍺</div>
-          <h4>Pee-Pa's Brewery and Beer List</h4>
+          <h3>Pee-Pa's Brewery and Beer List</h3>
           <p>Over 20 craft beers on tap brewed in-house — IPAs, lagers, stouts and seasonals.</p>
         </a>
         <a href="/tip/" class="amenity-tile" style="text-decoration:none;color:inherit;">
           <div class="icon" aria-hidden="true">💳</div>
-          <h4>Digital Tips for the Staff</h4>
+          <h3>Digital Tips for the Staff</h3>
           <p>Show our coaches some love. Quick and easy digital tipping for the team that makes your night.</p>
         </a>
       </div>
@@ -550,7 +532,7 @@
             <input type="email" name="email" placeholder="Your email" required aria-label="Email address" style="padding: 0.85rem 1rem; background: var(--dark); border: 1px solid rgba(245,240,232,0.15); border-radius: var(--radius-sm); color: var(--cream); font-family: inherit;">
             <button type="submit" class="btn btn-primary">Sign Up</button>
           </div>
-          <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off">
+          <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave this field empty">
           <div class="form-status" role="status" aria-live="polite"></div>
         </form>
 
@@ -651,7 +633,7 @@
     <div class="footer-main">
       <div class="footer-brand">
         <a href="/" class="nav-logo">
-          <img src="/images/hatchetbarn-logo.png" alt="Pee-Pa's Garage Hatchet Barn" width="230" height="135">
+          <img src="/images/hatchetbarn-logo.webp" alt="Pee-Pa's Garage Hatchet Barn" width="230" height="135">
         </a>
         <p style="margin-top: 1rem;">Proudly throwing axes in Pinellas Park! Axe Throwing near Pinellas Park, Largo, St. Pete, and Seminole.</p>
         <div class="social-links">
@@ -660,7 +642,7 @@
         </div>
       </div>
       <div class="footer-col">
-        <h4>Explore</h4>
+        <h3>Explore</h3>
         <ul>
           <li><a href="/watl-leagues/">WATL Leagues</a></li>
           <li><a href="/Beer-list/">Beer List</a></li>
@@ -673,7 +655,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Visit</h4>
+        <h3>Visit</h3>
         <ul>
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Pee-Pa%27s+Garage+Hatchet+Barn%2C+6340+49th+St+N%2C+Pinellas+Park%2C+FL+33781" target="_blank" rel="noopener">6340 49th St. North #B</a></li>
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Pee-Pa%27s+Garage+Hatchet+Barn%2C+6340+49th+St+N%2C+Pinellas+Park%2C+FL+33781" target="_blank" rel="noopener">Pinellas Park, FL 33781</a></li>
@@ -683,7 +665,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Hours</h4>
+        <h3>Hours</h3>
         <ul>
           <li><span>Mon–Tue: Closed</span></li>
           <li><span>Wed–Thu: 3 PM – 10 PM</span></li>
