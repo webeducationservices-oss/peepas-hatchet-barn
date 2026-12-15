@@ -36,3 +36,22 @@ same source files — never self-scored. Client report is a Gmail **draft**
   /tip/ (~74), /group-events/ (~191 vs the 500 target for a commercial page).
 - `/Beer-list/` keeps its uppercase B (consistent across all refs + sitemap;
   changing a live indexed URL needs redirects — deliberately left alone).
+
+## SEO audit, 2026-12-15 (PHB-20261215-001)
+
+- **Lead capture.** reCAPTCHA now loads on the visitor's first interaction and `submitForm`
+  awaits it, so a fast submitter never posts without a token (a real waiver signer hit
+  `missing_recaptcha_token` twice on 2026-10-24 before getting through). Success is still
+  gated on `json.accepted`.
+- **Tracking lives in `components.js`, not GTM.** The shared container GTM-N4HF46N only sends
+  page views and `directions_click`. `track()` sends `generate_lead`, `sign_up`,
+  `waiver_signed`, `book_now_click` and `phone_click` straight to GA4 `G-84GVYHZ7XZ`. If
+  someone adds GTM tags for these later, remove them here first or they count twice.
+- **Consent Mode is region-scoped** (EU/UK/CH denied, everyone else granted).
+- **Fonts are self-hosted** in `/fonts` (latin only), declared at the top of `styles.css`.
+- **Barnyard Brawl is now static.** The promo blocks that `components.js` stripped out after
+  Nov 16 caused a 0.28 layout shift, so they were removed from the HTML. The `PROMO` code is
+  still there for next year: put the blocks back (see commit e9f6fc1) and move `endsAt`.
+- **`*.md` is in `.vercelignore`.** This file used to be readable on the live domain.
+- **Waiting on Jim:** the league page still shows the 2024 season dates and "Knife League 2025",
+  and the Big Axe Marathon card says August 31 with no year. Do not guess new dates.

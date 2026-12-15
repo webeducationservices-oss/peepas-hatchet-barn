@@ -6,6 +6,7 @@
   <title>News & Updates | Pee-Pa's Garage Hatchet Barn</title>
   <meta name="description" content="News, event recaps and announcements from Pee-Pa's Garage Hatchet Barn in Pinellas Park: leagues, tournaments, new beers on tap and what's coming up.">
   <link rel="canonical" href="https://www.peepasgaragehatchetbarn.com/blog/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:title" content="News & Updates | Pee-Pa's Garage Hatchet Barn">
   <meta property="og:description" content="News, event recaps and announcements from Pee-Pa's Garage Hatchet Barn in Pinellas Park: leagues, tournaments, new beers on tap and what's coming up.">
   <meta property="og:image" content="https://www.peepasgaragehatchetbarn.com/images/og-image.jpg">
@@ -19,19 +20,57 @@
   
   <link rel="icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261019b">
+  <link rel="preload" href="/fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=20261215">
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'});
+    gtag('consent','default',{
+      'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied',
+      'analytics_storage':'denied','wait_for_update':500,
+      'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT',
+                'LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
+    });
+    gtag('consent','default',{
+      'ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted',
+      'analytics_storage':'granted'
+    });
   </script>
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N4HF46N');</script>
-  <script src="/components.js?v=20261019b" defer></script>
+  <script src="/components.js?v=20261215" defer></script>
   <!-- myaieditor inline-edit loader (no-op for real visitors) -->
   <script src="/mae-edit-loader.js" async></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "News & Updates from Pee-Pa's Garage Hatchet Barn",
+  "url": "https://www.peepasgaragehatchetbarn.com/blog/",
+  "description": "News, event recaps and announcements from Pee-Pa's Garage Hatchet Barn in Pinellas Park: leagues, tournaments, new beers on tap and what's coming up.",
+  "image": "https://www.peepasgaragehatchetbarn.com/images/axe-crew.webp",
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.peepasgaragehatchetbarn.com/images/axe-crew.webp"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Pee-Pa's Garage Hatchet Barn",
+    "url": "https://www.peepasgaragehatchetbarn.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pee-Pa's Garage Hatchet Barn",
+    "url": "https://www.peepasgaragehatchetbarn.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.peepasgaragehatchetbarn.com/images/hatchetbarn-logo.png",
+      "width": 230,
+      "height": 135
+    }
+  }
+}
+  </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,10 +93,10 @@
   </script>
 </head>
 <body>
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4HF46N" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4HF46N" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="skip-link" href="#main">Skip to content</a>
   <nav id="navbar">
-    <a href="/" class="nav-logo"><img src="/images/hatchetbarn-logo.png" alt="Pee-Pa's Garage Hatchet Barn" width="230" height="135"></a>
+    <a href="/" class="nav-logo"><img src="/images/hatchetbarn-logo.webp" alt="Pee-Pa's Garage Hatchet Barn" width="230" height="135"></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="/watl-leagues/">WATL Leagues</a></li>
       <li><a href="/Beer-list/">Beer List</a></li>
@@ -85,7 +124,7 @@
           <img src="/images/gallery-22.webp" alt="Throwers at Pee-Pa's Garage Hatchet Barn in Pinellas Park" class="blog-card-img" width="800" height="600">
           <div class="blog-card-body">
             <span class="date">September 29, 2026</span>
-            <h3>From Our Lanes to the World Championships</h3>
+            <h2>From Our Lanes to the World Championships</h2>
             <p class="excerpt">Nine throwers who practice in these lanes qualified for the World Axe and Knife Throwing Championships. Meet the team, and find out how you start in the same place they did.</p>
             <span class="read-more">Read More &rarr;</span>
           </div>
@@ -95,7 +134,7 @@
           <img src="/images/axe-crew.webp" alt="Orange County Choppers at Pee-Pa's Hatchet Barn" class="blog-card-img" width="866" height="487">
           <div class="blog-card-body">
             <span class="date">March 3, 2026</span>
-            <h3>Axe Throwing Featured on Orange County Choppers at Pee-Pa's</h3>
+            <h2>Axe Throwing Featured on Orange County Choppers at Pee-Pa's</h2>
             <p class="excerpt">The OCC crew dropped by the Hatchet Barn for a session. Read about the day Paul Sr., Paul Jr., and the team threw axes at Pee-Pa's.</p>
             <span class="read-more">Read More →</span>
           </div>
@@ -105,7 +144,7 @@
           <img src="/images/gallery-06.webp" alt="Pee-Pa's Grand Opening 2022" class="blog-card-img" width="800" height="1067">
           <div class="blog-card-body">
             <span class="date">March 7, 2024</span>
-            <h3>April 4th 2022 — Grand Opening Celebration</h3>
+            <h2>April 4th 2022 — Grand Opening Celebration</h2>
             <p class="excerpt">Looking back at the day Pee-Pa's Garage Hatchet Barn opened its doors. The crowd, the throwing, and the moment Jim's vision came to life.</p>
             <span class="read-more">Read More →</span>
           </div>
@@ -114,7 +153,7 @@
       </div>
 
       <div style="background: var(--dark-card); border-radius: var(--radius-md); padding: 2rem; margin-top: 4rem; text-align: center;">
-        <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 2px; margin-bottom: 1rem;">More Stories Coming Soon</h3>
+        <h2 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 2px; margin-bottom: 1rem;">More Stories Coming Soon</h2>
         <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Follow us on Facebook for the latest news between posts.</p>
         <a href="https://www.facebook.com/Pee-Pas-Garage-Craft-Brewery-110003184925054" target="_blank" rel="noopener" class="btn btn-primary">Follow on Facebook</a>
       </div>
@@ -132,14 +171,14 @@
   <footer>
     <div class="footer-main">
       <div class="footer-brand">
-        <a href="/" class="nav-logo"><img src="/images/hatchetbarn-logo.png" alt="Pee-Pa's Garage Hatchet Barn" width="230" height="135"></a>
+        <a href="/" class="nav-logo"><img src="/images/hatchetbarn-logo.webp" alt="Pee-Pa's Garage Hatchet Barn" width="230" height="135"></a>
         <p style="margin-top: 1rem;">Proudly throwing axes in Pinellas Park! Axe Throwing near Pinellas Park, Largo, St. Pete, and Seminole.</p>
         <div class="social-links">
           <a href="https://www.facebook.com/Pee-Pas-Garage-Craft-Brewery-110003184925054" target="_blank" rel="noopener" aria-label="Facebook">f</a>
           <a href="mailto:jim@peepasgaragecraftbrewery.com" aria-label="Email">@</a>
         </div>
       </div>
-      <div class="footer-col"><h4>Explore</h4><ul>
+      <div class="footer-col"><h3>Explore</h3><ul>
         <li><a href="/watl-leagues/">WATL Leagues</a></li>
         <li><a href="/Beer-list/">Beer List</a></li>
         <li><a href="https://www.peepasgaragecraftbrewery.com/menu/" target="_blank" rel="noopener">Food</a></li>
@@ -149,14 +188,14 @@
         <li><a href="/tip/">Tip the Staff</a></li>
         <li><a href="/waiver/">Sign the Waiver</a></li>
       </ul></div>
-      <div class="footer-col"><h4>Visit</h4><ul>
+      <div class="footer-col"><h3>Visit</h3><ul>
         <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Pee-Pa%27s+Garage+Hatchet+Barn%2C+6340+49th+St+N%2C+Pinellas+Park%2C+FL+33781" target="_blank" rel="noopener">6340 49th St. North #B</a></li>
         <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Pee-Pa%27s+Garage+Hatchet+Barn%2C+6340+49th+St+N%2C+Pinellas+Park%2C+FL+33781" target="_blank" rel="noopener">Pinellas Park, FL 33781</a></li>
         <li><a href="tel:7275266251">727-526-6251</a></li>
         <li><a href="mailto:jim@peepasgaragecraftbrewery.com">Email Us</a></li>
         <li><a href="/contact/">Contact Form</a></li>
       </ul></div>
-      <div class="footer-col"><h4>Hours</h4><ul>
+      <div class="footer-col"><h3>Hours</h3><ul>
         <li><span>Mon–Tue: Closed</span></li>
         <li><span>Wed–Thu: 3 PM – 10 PM</span></li>
         <li><span>Fri: 3 PM – 11 PM</span></li>

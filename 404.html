@@ -7,18 +7,23 @@
   <meta name="description" content="Page not found. Find your way back to the Hatchet Barn — book a lane, see the beer list, or get in touch.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261019b">
-  <script src="/components.js?v=20261019b" defer></script>
+  <link rel="preload" href="/fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=20261215">
+  <script src="/components.js?v=20261215" defer></script>
   <!-- Google Consent Mode (before GTM) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'analytics_storage': 'granted', 'ad_storage': 'denied',
-      'ad_user_data': 'denied', 'ad_personalization': 'denied'
+    gtag('consent','default',{
+      'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied',
+      'analytics_storage':'denied','wait_for_update':500,
+      'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT',
+                'LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
+    });
+    gtag('consent','default',{
+      'ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted',
+      'analytics_storage':'granted'
     });
   </script>
   <!-- Google Tag Manager -->
@@ -31,10 +36,10 @@
   <script src="/mae-edit-loader.js" async></script>
 </head>
 <body>
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4HF46N" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4HF46N" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="skip-link" href="#main">Skip to content</a>
   <nav id="navbar">
-    <a href="/" class="nav-logo"><img src="/images/hatchetbarn-logo.png" alt="Pee-Pa's Garage Hatchet Barn" width="230" height="135"></a>
+    <a href="/" class="nav-logo"><img src="/images/hatchetbarn-logo.webp" alt="Pee-Pa's Garage Hatchet Barn" width="230" height="135"></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="/watl-leagues/">WATL Leagues</a></li>
       <li><a href="/Beer-list/">Beer List</a></li>

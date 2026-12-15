@@ -43,6 +43,9 @@
     }
   ],
   "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "peepas-hatchet-barn\\.vercel\\.app" }], "destination": "https://www.peepasgaragehatchetbarn.com/", "permanent": true },
+    { "source": "/:path*/", "has": [{ "type": "host", "value": "peepas-hatchet-barn\\.vercel\\.app" }], "destination": "https://www.peepasgaragehatchetbarn.com/:path*/", "permanent": true },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "peepas-hatchet-barn\\.vercel\\.app" }], "destination": "https://www.peepasgaragehatchetbarn.com/:path*", "permanent": true },
     {
       "source": "/Pages/desktop/:slug*",
       "destination": "/:slug*",

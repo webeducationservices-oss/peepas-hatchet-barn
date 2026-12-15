@@ -21,19 +21,37 @@
     'www.peepasgaragehatchetbarn.com',
   ];
 
-  /** Inject the reCAPTCHA v3 script tag once, only if there's a form on this page
-   *  AND we're on a hostname registered with the reCAPTCHA key. */
-  function injectRecaptcha() {
-    if (!RECAPTCHA_SITE_KEY) return;
-    if (!RECAPTCHA_ALLOWED_HOSTS.includes(window.location.hostname)) return;
-    if (document.querySelector('script[data-recaptcha]')) return;
+  /** Load reCAPTCHA v3 once and resolve when it is ready to score (false if it cannot load).
+   *  Loaded on the visitor's first interaction instead of on page load, and awaited again at
+   *  submit, so a fast submitter never sends a form without a token. */
+  let recaptchaReady = null;
+  function loadRecaptcha() {
+    if (recaptchaReady) return recaptchaReady;
+    if (!RECAPTCHA_SITE_KEY || !RECAPTCHA_ALLOWED_HOSTS.includes(window.location.hostname)) {
+      return Promise.resolve(false);
+    }
+    recaptchaReady = new Promise((resolve) => {
+      const fail = () => { recaptchaReady = null; resolve(false); };
+      const timer = setTimeout(fail, 10000);
+      const s = document.createElement('script');
+      s.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
+      s.async = true;
+      s.setAttribute('data-recaptcha', '1');
+      s.onload = () => window.grecaptcha.ready(() => { clearTimeout(timer); resolve(true); });
+      s.onerror = () => { clearTimeout(timer); s.remove(); fail(); };
+      document.head.appendChild(s);
+    });
+    return recaptchaReady;
+  }
+
+  function initRecaptcha() {
     if (!document.querySelector('form[data-form-type]')) return;
-    const s = document.createElement('script');
-    s.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
-    s.async = true;
-    s.defer = true;
-    s.setAttribute('data-recaptcha', '1');
-    document.head.appendChild(s);
+    const events = ['pointerdown', 'pointermove', 'touchstart', 'scroll', 'keydown', 'focusin'];
+    const go = () => {
+      events.forEach((n) => window.removeEventListener(n, go, true));
+      loadRecaptcha();
+    };
+    events.forEach((n) => window.addEventListener(n, go, { capture: true, passive: true }));
   }
 
   /* -------------------------------------------------------------------------- */
@@ -111,12 +129,8 @@
   /* Forms                                                                       */
   /* -------------------------------------------------------------------------- */
   async function getRecaptchaToken(action) {
-    if (!RECAPTCHA_SITE_KEY || typeof grecaptcha === 'undefined') return '';
-    return new Promise((resolve) => {
-      grecaptcha.ready(() => {
-        grecaptcha.execute(RECAPTCHA_SITE_KEY, { action }).then(resolve).catch(() => resolve(''));
-      });
-    });
+    if (!(await loadRecaptcha())) return '';
+    return window.grecaptcha.execute(RECAPTCHA_SITE_KEY, { action }).catch(() => '');
   }
 
   function showStatus(form, type, message) {
@@ -124,6 +138,50 @@
     if (!status) return;
     status.className = `form-status ${type}`;
     status.textContent = message;
+  }
+
+  /** GA4 events go through the Google tag that GTM already loads (G-84GVYHZ7XZ). */
+  const GA4_ID = 'G-84GVYHZ7XZ';
+  function track(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', name, Object.assign({ send_to: GA4_ID, site: 'hatchet-barn' }, params));
+  }
+
+  const SUBMIT_EVENTS = {
+    'hatchet-barn-contact': 'generate_lead',
+    'hatchet-barn-group-event': 'generate_lead',
+    'hatchet-barn-newsletter': 'sign_up',
+    'hatchet-barn-waiver': 'waiver_signed',
+  };
+  function trackSubmission(formType) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'form_submission', form_type: formType, form_location: window.location.pathname });
+    return new Promise((resolve) => {
+      const timer = setTimeout(resolve, 800); // never hold up the visitor
+      track(SUBMIT_EVENTS[formType] || 'generate_lead', {
+        form_type: formType,
+        event_callback: () => { clearTimeout(timer); resolve(); },
+      });
+    });
+  }
+
+  /** Book Now, phone and directions clicks, sitewide, with one listener. */
+  function initClickTracking() {
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      const where = a.closest('nav') ? 'header' : a.closest('footer') ? 'footer' : 'page';
+      if (/^tel:/i.test(href)) {
+        track('phone_click', { link_location: where });
+      } else if (/book\.peek\.com/i.test(href)) {
+        track('book_now_click', { link_location: where });
+      } else if (/maps\.google\.|google\.[a-z.]+\/maps/i.test(href)) {
+        // Same event name as the brewery site, which GTM already sends to GA4.
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'directions_click', directions_location: 'hatchet-barn-' + where, page_path: location.pathname });
+      }
+    }, true);
   }
 
   async function submitForm(form) {
@@ -176,6 +234,9 @@
       if (!res.ok || json.accepted === false) {
         throw new Error(`rejected: ${json.reason || `HTTP ${res.status}`}`);
       }
+
+      // Counted only once the submission is accepted, and sent before any redirect.
+      await trackSubmission(formType);
 
       // Redirect to thank-you if configured, else show success message in-place
       const redirect = form.dataset.thankYou;
@@ -398,7 +459,8 @@
     initNav();
     initForms();
     initSignaturePad();
-    injectRecaptcha();
+    initRecaptcha();
+    initClickTracking();
     initPromoExpiry();
     initPromoPopup();
     initPromoTracking();
