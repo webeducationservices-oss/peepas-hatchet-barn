@@ -2180,4 +2180,5 @@ body.promo-open { overflow: hidden; }
 
 /* Untappd embed: its own pale blue links are too light on the white menu */
 #menu-container .menu-website .link-font-color,
+#menu-container .ut-more,
 #menu-container .powered-ut .link-font-color { color: #1B6A9C !important; }
