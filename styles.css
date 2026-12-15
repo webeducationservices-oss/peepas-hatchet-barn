@@ -2182,3 +2182,6 @@ body.promo-open { overflow: hidden; }
 #menu-container .menu-website .link-font-color,
 #menu-container .ut-more,
 #menu-container .powered-ut .link-font-color { color: #1B6A9C !important; }
+
+/* Native date fields: light calendar icon and popup to match the dark form */
+input[type="date"] { color-scheme: dark; cursor: pointer; }

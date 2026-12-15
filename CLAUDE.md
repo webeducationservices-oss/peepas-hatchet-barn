@@ -53,5 +53,8 @@ same source files — never self-scored. Client report is a Gmail **draft**
   Nov 16 caused a 0.28 layout shift, so they were removed from the HTML. The `PROMO` code is
   still there for next year: put the blocks back (see commit e9f6fc1) and move `endsAt`.
 - **`*.md` is in `.vercelignore`.** This file used to be readable on the live domain.
-- **Waiting on Jim:** the league page still shows the 2024 season dates and "Knife League 2025",
-  and the Big Axe Marathon card says August 31 with no year. Do not guess new dates.
+- **WATL 2027 season dates** on `/watl-leagues/` come from WATL's own 2027 League Dates graphic
+  (worldaxethrowingleague.com/2027-tournament-circuit/). They are WATL's season windows, not our
+  start nights. WATL posts the next year's dates each September.
+- **Waiting on Jim:** the barn's own 2027 league start nights and knife league dates, and the Big Axe
+  Marathon date (the card says August 31 with no year). Do not guess new dates.
