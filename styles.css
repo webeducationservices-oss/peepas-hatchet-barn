@@ -1888,6 +1888,7 @@ footer {
     text-align: center;
   }
   .friday-flyer {
+    width: 100%; /* without this the auto margins shrink it to the unloaded image */
     max-width: 360px;
     margin: 0 auto;
   }
@@ -2176,3 +2177,7 @@ body.promo-open { overflow: hidden; }
   padding: 0.18rem 0;
 }
 .brawl-event li strong { color: var(--cream-dark); }
+
+/* Untappd embed: its own pale blue links are too light on the white menu */
+#menu-container .menu-website .link-font-color,
+#menu-container .powered-ut .link-font-color { color: #1B6A9C !important; }
