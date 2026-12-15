@@ -2185,3 +2185,71 @@ body.promo-open { overflow: hidden; }
 
 /* Native date fields: light calendar icon and popup to match the dark form */
 input[type="date"] { color-scheme: dark; cursor: pointer; }
+
+/* ==========================================================================
+   PLANNING DETAILS + FAQ (group events, contact, beer list)
+   ========================================================================== */
+.info-section {
+  padding: 0 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.info-section + .info-section { padding-top: 5rem; }
+.info-section.last { padding-bottom: 6rem; }
+.info-section .section-header { margin-bottom: 2.5rem; }
+.info-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+.info-intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+.info-intro h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  letter-spacing: 2px;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+.info-intro p {
+  color: var(--cream-dark);
+  line-height: 1.7;
+}
+.info-intro p + p { margin-top: 1rem; }
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.info-card {
+  background: var(--dark-card);
+  border: 1px solid rgba(245, 240, 232, 0.05);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+}
+.info-card.faq { border-left: 4px solid var(--amber); }
+.info-card h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 1.5px;
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+.info-card p {
+  color: var(--cream-dark);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.info-section a, .text-link { color: var(--amber); }
+.info-section a[href^="tel:"] { white-space: nowrap; }
+@media (max-width: 768px) {
+  .info-intro, .info-grid { grid-template-columns: 1fr; }
+  .info-intro { gap: 2rem; }
+  .info-card { padding: 1.75rem 1.5rem; }
+}

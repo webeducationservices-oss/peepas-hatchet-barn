@@ -58,3 +58,15 @@ same source files — never self-scored. Client report is a Gmail **draft**
   start nights. WATL posts the next year's dates each September.
 - **Waiting on Jim:** the barn's own 2027 league start nights and knife league dates, and the Big Axe
   Marathon date (the card says August 31 with no year). Do not guess new dates.
+
+## Page improvements, 2026-12-15 (after PHB-20261215-001)
+
+- **The group events FAQ is written twice**, once on the page and once in the FAQPage JSON-LD.
+  Change both together or Google sees a mismatch.
+- **Facts borrowed from the brewery site.** Catering ($20 per person, two proteins and two sides),
+  full-venue rental Sunday to Tuesday, free parking, the no-outside-alcohol rule, trivia Thursday
+  7 PM and live music Saturday 6 PM come from peepasgaragecraftbrewery.com (`/catering/`,
+  `/event-faq/`, `/events/`). If Jim changes them there, change `/group-events/` and `/contact/` too.
+- **Left off the site until Jim confirms:** whether a 12-year-old can join a league, the largest group
+  the Barn can take, whether non-throwers pay, league nights (the brewery site says Monday and
+  Wednesday, but the Barn is closed Monday), and lane prices (they are only on the Peek booking page).
